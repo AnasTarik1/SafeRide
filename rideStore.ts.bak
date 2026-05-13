@@ -1,0 +1,21 @@
+import { create } from 'zustand';
+
+interface RideState {
+  pickup: any;
+  destination: any;
+  setPickup: (location: any) => void;
+  setDestination: (location: any) => void;
+}
+
+// Change ceci :
+// export const useRideStore = create<RideState>((set) => ({
+
+// En ceci :
+const useRideStore = create<RideState>((set) => ({
+  pickup: null,
+  destination: null,
+  setPickup: (location) => set({ pickup: location }),
+  setDestination: (location) => set({ destination: location }),
+}));
+
+export default useRideStore; // Export par défaut
